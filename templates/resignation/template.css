@@ -1,0 +1,122 @@
+.rs-root {
+  position: fixed;
+  inset: 0;
+  background: #e6e6e6;
+  font-family: "Segoe UI", -apple-system, Roboto, sans-serif;
+  font-size: 14px;
+  display: grid;
+  grid-template-rows: 32px 110px 1fr 30px;
+  overflow: hidden;
+  color: #201f1e;
+}
+
+.rs-titlebar {
+  background: #2b579a;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+  gap: 14px;
+}
+.rs-titlebar .sent-pill {
+  margin-left: auto;
+  background: #16a34a;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rs-titlebar .sent-pill::before { content: '✓'; font-weight: 900; }
+
+.rs-ribbon {
+  background: white;
+  border-bottom: 1px solid #d4d4d4;
+  display: grid;
+  grid-template-rows: 28px 1fr;
+}
+.rs-tabs {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 0 14px;
+  font-size: 12px;
+  color: #605e5c;
+  border-bottom: 1px solid #ededed;
+}
+.rs-tabs .tab.active { color: #2b579a; font-weight: 600; }
+.rs-tools {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 14px;
+  font-size: 12px;
+  color: #605e5c;
+}
+.rs-tool { display: flex; flex-direction: column; align-items: center; gap: 2px; opacity: 0.85; }
+.rs-tool .ic { font-size: 18px; }
+
+.rs-page-area {
+  background: #e6e6e6;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 28px 0;
+}
+
+.rs-page {
+  background: white;
+  width: min(720px, 92%);
+  max-height: 100%;
+  aspect-ratio: 0.77 / 1;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+  padding: 64px 80px;
+  font-family: "Calibri", "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #1a1a1a;
+  position: relative;
+  overflow: hidden;
+}
+.rs-page p { margin: 0 0 14px; }
+.rs-page .date { text-align: right; margin-bottom: 32px; font-size: 14px; color: #404040; }
+.rs-page .salutation { font-weight: 600; margin-bottom: 18px; }
+.rs-page .signoff { margin-top: 30px; }
+.rs-page .signature {
+  margin-top: 10px;
+  display: block;
+  width: 180px;
+  height: 40px;
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
+}
+.rs-page .signature path {
+  fill: none;
+  stroke: #000;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rs-page .signature .ink { stroke-width: 1.8; }
+.rs-page .signature .mark { stroke-width: 1.3; }
+.rs-page .signature .dot { fill: #000; stroke: none; }
+
+.rs-page .printed-name {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #1a1a1a;
+}
+
+.rs-statusbar {
+  background: #2b579a;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-size: 12px;
+  gap: 18px;
+}
+.rs-statusbar .wc { font-variant-numeric: tabular-nums; }
+.rs-statusbar .grow { flex: 1; }

@@ -1,0 +1,97 @@
+.hk-root {
+  position: fixed;
+  inset: 0;
+  background: #0a0000;
+  color: #33ff66;
+  font-family: "Consolas", "Cascadia Mono", "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.35;
+  display: grid;
+  grid-template-rows: 38px 1fr;
+  overflow: hidden;
+}
+
+.hk-root::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0px,
+    rgba(0,0,0,0) 2px,
+    rgba(0,0,0,0.20) 3px,
+    rgba(0,0,0,0.20) 4px
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hk-root::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(80,0,0,0.45) 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Top status bar — the "you're hacked" message lives here, embedded in the UI. */
+.hk-statusbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  background: #c40000;
+  color: #fff7f7;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 6px rgba(0,0,0,0.6);
+  border-bottom: 1px solid #ff5555;
+  text-transform: uppercase;
+  animation: hk-bar-pulse 1.2s infinite alternate;
+}
+@keyframes hk-bar-pulse {
+  from { background: #c40000; }
+  to   { background: #ff1818; }
+}
+.hk-statusbar .blink {
+  width: 9px;
+  height: 9px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #fff;
+  animation: hk-blink 0.7s steps(2, start) infinite;
+}
+@keyframes hk-blink { to { opacity: 0; } }
+.hk-statusbar .spacer { flex: 1; }
+.hk-statusbar .meta { font-weight: 400; opacity: 0.95; }
+
+/* Terminal body */
+.hk-term {
+  position: relative;
+  z-index: 1;
+  padding: 14px 18px;
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-break: break-all;
+  text-shadow: 0 0 3px rgba(51,255,102,0.55);
+}
+
+.hk-line { display: block; }
+.hk-line.warn { color: #ff4d4d; text-shadow: 0 0 6px rgba(255,77,77,0.7); }
+.hk-line.ok   { color: #ffd633; }
+.hk-line.cmd  { color: #fff; }
+.hk-line.cmd .prompt { color: #ff4d4d; font-weight: 700; }
+.hk-line.cmd .cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  background: #fff;
+  vertical-align: -2px;
+  margin-left: 2px;
+  animation: hk-caret 0.6s steps(2, start) infinite;
+}
+@keyframes hk-caret { to { opacity: 0; } }
